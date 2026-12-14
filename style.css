@@ -1,0 +1,177 @@
+/* Opéra des âmes — feuille de style */
+
+:root {
+  --nuit: #0b0d14;
+  --nuit-2: #121624;
+  --encre: #e6e1d6;
+  --encre-douce: #a9a6a0;
+  --lune: #cfd8e8;
+  --bleu: #8fa6cf;
+  --sang: #a5485a;
+  --largeur: 38rem;
+  --titre: "Cormorant Garamond", Georgia, serif;
+  --texte: "EB Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #161b2c 0%, var(--nuit) 55%) fixed;
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--bleu); color: var(--nuit); }
+
+a { color: var(--lune); text-decoration-color: rgba(207, 216, 232, .35); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--lune); }
+
+/* Barre de progression */
+#progression {
+  position: fixed; top: 0; left: 0; height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--bleu), var(--lune));
+  z-index: 10;
+}
+
+/* Accueil */
+.accueil {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 3rem 1.5rem; position: relative;
+}
+
+.lune {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f6fb, var(--lune) 45%, #8b97b0 100%);
+  box-shadow: 0 0 60px 10px rgba(143, 166, 207, .25), 0 0 160px 40px rgba(143, 166, 207, .08);
+  margin-bottom: 3rem;
+  animation: respire 8s ease-in-out infinite;
+}
+
+@keyframes respire {
+  0%, 100% { box-shadow: 0 0 60px 10px rgba(143,166,207,.25), 0 0 160px 40px rgba(143,166,207,.08); }
+  50%      { box-shadow: 0 0 80px 16px rgba(143,166,207,.35), 0 0 200px 60px rgba(143,166,207,.12); }
+}
+
+.accueil h1 {
+  font-family: var(--titre); font-weight: 300; font-size: clamp(3rem, 10vw, 5.5rem);
+  letter-spacing: .04em; margin: 0; line-height: 1.1;
+}
+
+.auteur {
+  font-family: var(--titre); font-style: italic; color: var(--encre-douce);
+  font-size: 1.3rem; margin: 1rem 0 2.5rem; letter-spacing: .2em;
+}
+
+.avertissement {
+  max-width: 30rem; font-size: .95rem; color: var(--encre-douce);
+  border-top: 1px solid rgba(207,216,232,.15); border-bottom: 1px solid rgba(207,216,232,.15);
+  padding: 1rem 0; line-height: 1.6;
+}
+.avertissement strong { color: var(--encre); font-weight: 500; }
+
+.descendre {
+  position: absolute; bottom: 2rem; font-family: var(--titre); font-size: 1rem;
+  color: var(--encre-douce); text-decoration: none; letter-spacing: .3em;
+  animation: flotte 3s ease-in-out infinite;
+}
+@keyframes flotte { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* Sommaire */
+.sommaire {
+  max-width: var(--largeur); margin: 0 auto; padding: 6rem 1.5rem 4rem;
+}
+.sommaire h2 {
+  font-family: var(--titre); font-weight: 300; font-size: 2rem; text-align: center;
+  letter-spacing: .1em; margin-bottom: 2rem;
+}
+.sommaire ol { list-style: none; padding: 0; margin: 0; }
+.sommaire > ol > li { margin: 1.5rem 0; }
+.sommaire > ol > li > a {
+  font-family: var(--titre); font-size: 1.4rem; text-decoration: none;
+}
+.sommaire ol ol { margin-top: .4rem; padding-left: 1.2rem; border-left: 1px solid rgba(207,216,232,.15); }
+.sommaire ol ol li { margin: .2rem 0; }
+.sommaire ol ol a { color: var(--encre-douce); text-decoration: none; font-size: 1.05rem; }
+.sommaire ol ol a:hover { color: var(--lune); }
+
+/* Livres et parties */
+.livre {
+  min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 8rem 1.5rem 4rem;
+}
+.livre .numero {
+  font-family: var(--titre); font-size: 1rem; letter-spacing: .5em; color: var(--bleu);
+}
+.livre h2 {
+  font-family: var(--titre); font-weight: 300; font-size: clamp(2.5rem, 8vw, 4rem);
+  margin: .5rem 0; line-height: 1.15;
+}
+.livre .sous-titre { font-style: italic; color: var(--encre-douce); font-size: 1.2rem; }
+
+.partie {
+  text-align: center; padding: 6rem 1.5rem 2rem;
+}
+.partie h3 {
+  font-family: var(--titre); font-weight: 400; font-size: 1.9rem; margin: 0;
+  letter-spacing: .05em;
+}
+.partie h3 .chiffre { display: block; font-size: 1rem; letter-spacing: .4em; color: var(--bleu); margin-bottom: .3rem; }
+.partie::after {
+  content: "✦"; display: block; color: var(--bleu); opacity: .6; margin-top: 1.5rem; font-size: .9rem;
+}
+
+/* Textes */
+.texte {
+  max-width: var(--largeur); margin: 0 auto; padding: 4rem 1.5rem;
+}
+.texte h4 {
+  font-family: var(--titre); font-weight: 500; font-size: 1.75rem; margin: 0 0 1.75rem;
+  letter-spacing: .02em;
+}
+.texte p { margin: 0 0 1.25rem; }
+
+.prose p { text-align: justify; hyphens: auto; }
+
+.vers p { margin-bottom: 1.6rem; }
+
+.fin-texte { font-style: italic; color: var(--lune); }
+
+.texte + .texte::before {
+  content: ""; display: block; width: 3rem; height: 1px; margin: 0 auto 4rem;
+  background: rgba(207,216,232,.2);
+}
+
+/* Fin */
+.fin {
+  min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 1.5rem;
+}
+.fin p { font-family: var(--titre); font-size: 2.5rem; font-weight: 300; letter-spacing: .2em; margin: 0; }
+.fin a { margin-top: 2rem; font-size: .95rem; color: var(--encre-douce); text-decoration: none; letter-spacing: .2em; }
+
+footer {
+  text-align: center; color: var(--encre-douce); font-size: .85rem; padding: 2rem 1.5rem 3rem; opacity: .7;
+}
+
+/* Apparition au défilement (seulement si JS actif) */
+.js .apparait { opacity: 0; transform: translateY(24px); transition: opacity 1.2s ease, transform 1.2s ease; }
+.js .apparait.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lune, .descendre { animation: none; }
+  .js .apparait { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .prose p { text-align: left; }
+  .lune { width: 90px; height: 90px; }
+}
